@@ -319,6 +319,7 @@ function effectPreview(effect: Effect): Fill {
                     @commit="
                       effectsCtx.commitEffect(index, { offset: { ...effect.offset, x: $event } })
                     "
+                    @cancel="effectsCtx.cancelEffect"
                   />
                   <VariableNumberField
                     icon="Y"
@@ -333,6 +334,7 @@ function effectPreview(effect: Effect): Fill {
                     @commit="
                       effectsCtx.commitEffect(index, { offset: { ...effect.offset, y: $event } })
                     "
+                    @cancel="effectsCtx.cancelEffect"
                   />
                 </PanelGrid>
               </PanelFieldGroup>
@@ -348,6 +350,7 @@ function effectPreview(effect: Effect): Fill {
                     :binding-path="`effects/${index}/radius`"
                     @update:model-value="effectsCtx.scrubEffect(index, { radius: $event })"
                     @commit="effectsCtx.commitEffect(index, { radius: $event })"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-droplet class="size-3" /></template>
                   </VariableNumberField>
@@ -369,6 +372,7 @@ function effectPreview(effect: Effect): Fill {
                       :binding-path="`effects/${index}/spread`"
                       @update:model-value="effectsCtx.scrubEffect(index, { spread: $event })"
                       @commit="effectsCtx.commitEffect(index, { spread: $event })"
+                      @cancel="effectsCtx.cancelEffect"
                     >
                       <template #icon><icon-lucide-expand class="size-3" /></template>
                     </VariableNumberField>
@@ -473,6 +477,7 @@ function effectPreview(effect: Effect): Fill {
                       effectsCtx.scrubEffect(index, glassChange('lightAngle', $event))
                     "
                     @commit="effectsCtx.commitEffect(index, glassChange('lightAngle', $event))"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-rotate-cw class="size-3" /></template>
                   </NumberField>
@@ -495,6 +500,7 @@ function effectPreview(effect: Effect): Fill {
                         glassChange('lightIntensity', fraction($event))
                       )
                     "
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-sun class="size-3" /></template>
                   </NumberField>
@@ -516,6 +522,7 @@ function effectPreview(effect: Effect): Fill {
                     @commit="
                       effectsCtx.commitEffect(index, glassChange('refraction', fraction($event)))
                     "
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-waves class="size-3" /></template>
                   </NumberField>
@@ -532,6 +539,7 @@ function effectPreview(effect: Effect): Fill {
                       effectsCtx.scrubEffect(index, glassChange('depth', $event))
                     "
                     @commit="effectsCtx.commitEffect(index, glassChange('depth', $event))"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-arrow-down-to-line class="size-3" /></template>
                   </NumberField>
@@ -553,6 +561,7 @@ function effectPreview(effect: Effect): Fill {
                     @commit="
                       effectsCtx.commitEffect(index, glassChange('dispersion', fraction($event)))
                     "
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-rainbow class="size-3" /></template>
                   </NumberField>
@@ -568,6 +577,7 @@ function effectPreview(effect: Effect): Fill {
                     data-property="glass-frost"
                     @update:model-value="effectsCtx.scrubEffect(index, { radius: $event })"
                     @commit="effectsCtx.commitEffect(index, { radius: $event })"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-snowflake class="size-3" /></template>
                   </VariableNumberField>
@@ -580,6 +590,7 @@ function effectPreview(effect: Effect): Fill {
               :effect="effect"
               @scrub="effectsCtx.scrubEffect(index, $event)"
               @commit="effectsCtx.commitEffect(index, $event)"
+              @cancel="effectsCtx.cancelEffect"
               @patch="actions.patch(index, $event)"
             />
 
@@ -590,6 +601,7 @@ function effectPreview(effect: Effect): Fill {
               :node-ids="selectedNodeIds"
               @scrub="effectsCtx.scrubEffect(index, $event)"
               @commit="effectsCtx.commitEffect(index, $event)"
+              @cancel="effectsCtx.cancelEffect"
             />
 
             <template v-else>
@@ -613,6 +625,7 @@ function effectPreview(effect: Effect): Fill {
                     data-property="effect-blur-start"
                     @update:model-value="effectsCtx.scrubEffect(index, startRadiusChange($event))"
                     @commit="effectsCtx.commitEffect(index, startRadiusChange($event))"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-droplet class="size-3" /></template>
                   </NumberField>
@@ -627,6 +640,7 @@ function effectPreview(effect: Effect): Fill {
                     :binding-path="`effects/${index}/radius`"
                     @update:model-value="effectsCtx.scrubEffect(index, { radius: $event })"
                     @commit="effectsCtx.commitEffect(index, { radius: $event })"
+                    @cancel="effectsCtx.cancelEffect"
                   >
                     <template #icon><icon-lucide-droplet class="size-3" /></template>
                   </VariableNumberField>
